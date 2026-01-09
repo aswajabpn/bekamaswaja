@@ -1,0 +1,1136 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bekam Sunnah | Profesional & Aman</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* RESET & VARIABLES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+        
+        :root {
+            --hijau-tua: #0f3d2e;
+            --hijau-medium: #1b5e3f;
+            --hijau-muda: #2e7d5d;
+            --emas: #d4af37;
+            --emas-muda: #e8c96c;
+            --putih: #ffffff;
+            --abu-abu: #f8f9fa;
+            --abu-abu-medium: #e9ecef;
+            --abu-abu-gelap: #495057;
+            --hitam: #212529;
+            --shadow: rgba(0, 0, 0, 0.08);
+            --shadow-hover: rgba(0, 0, 0, 0.15);
+            --border-radius: 16px;
+            --border-radius-small: 8px;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+            --transition-slow: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background-color: var(--putih);
+            color: var(--hitam);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+        
+        h1, h2, h3, h4 {
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            color: var(--hijau-tua);
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            letter-spacing: -0.5px;
+        }
+        
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        h2:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--emas), var(--emas-muda));
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+        
+        h3 {
+            font-size: 1.8rem;
+        }
+        
+        p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: var(--abu-abu-gelap);
+        }
+        
+        .highlight {
+            color: var(--emas);
+            font-weight: 600;
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        /* HEADER STICKY */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(15, 61, 46, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 18px 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            animation: slideDown 0.8s ease forwards;
+        }
+        
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo-icon {
+            font-size: 2rem;
+            color: var(--emas);
+        }
+        
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--putih);
+        }
+        
+        .logo-text span {
+            color: var(--emas);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .nav-links a {
+            color: var(--putih);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.05rem;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--emas);
+        }
+        
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background-color: var(--emas);
+            bottom: -5px;
+            left: 0;
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+        
+        .cta-header {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 12px 28px;
+            border-radius: var(--border-radius-small);
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: var(--transition);
+            font-size: 1rem;
+            cursor: pointer;
+            border: none;
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            color: var(--putih);
+            border: 2px solid var(--putih);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--putih);
+            color: var(--hijau-tua);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(255, 255, 255, 0.1);
+        }
+        
+        .btn-primary {
+            background-color: var(--emas);
+            color: var(--hijau-tua);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--emas-muda);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--putih);
+            cursor: pointer;
+        }
+        
+        /* HERO SECTION */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, rgba(15, 61, 46, 0.95) 0%, rgba(43, 94, 63, 0.9) 100%), url('https://images.unsplash.com/photo-1551601651-2a8555f1a136?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            color: var(--putih);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero:before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 50%, rgba(212, 175, 55, 0.15) 0%, transparent 60%);
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero h1 {
+            font-size: 4rem;
+            color: var(--putih);
+            margin-bottom: 1.5rem;
+            animation: fadeScale 1s ease forwards;
+            opacity: 0;
+        }
+        
+        .hero p {
+            font-size: 1.4rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2.5rem;
+            animation: fadeScale 1s ease forwards;
+            animation-delay: 0.3s;
+            opacity: 0;
+        }
+        
+        .hero .btn {
+            animation: fadeScale 1s ease forwards;
+            animation-delay: 0.6s;
+            opacity: 0;
+            font-size: 1.1rem;
+            padding: 16px 36px;
+        }
+        
+        @keyframes fadeScale {
+            from { opacity: 0; transform: translateY(20px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        
+        /* SECTION BACKGROUNDS */
+        .section-light {
+            background-color: var(--abu-abu);
+        }
+        
+        /* PELAYANAN SECTION */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .service-card {
+            background-color: var(--putih);
+            border-radius: var(--border-radius);
+            padding: 35px 30px;
+            box-shadow: 0 10px 30px var(--shadow);
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(20px);
+            border-top: 4px solid var(--hijau-muda);
+        }
+        
+        .service-card.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px var(--shadow-hover);
+        }
+        
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--emas);
+            margin-bottom: 20px;
+        }
+        
+        .service-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .service-card ul {
+            list-style-type: none;
+        }
+        
+        .service-card li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .service-card li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--hijau-muda);
+            font-weight: bold;
+        }
+        
+        /* PAKET & HARGA */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .pricing-card {
+            background-color: var(--putih);
+            border-radius: var(--border-radius);
+            padding: 40px 30px;
+            box-shadow: 0 10px 30px var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--abu-abu-medium);
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px var(--shadow-hover);
+        }
+        
+        .pricing-card.popular {
+            border: 2px solid var(--emas);
+            transform: scale(1.03);
+        }
+        
+        .pricing-badge {
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background-color: var(--emas);
+            color: var(--hijau-tua);
+            padding: 8px 35px;
+            font-weight: 700;
+            transform: rotate(45deg);
+            font-size: 0.9rem;
+        }
+        
+        .pricing-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--abu-abu-medium);
+        }
+        
+        .price {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--hijau-tua);
+            margin: 15px 0;
+        }
+        
+        .price span {
+            font-size: 1rem;
+            color: var(--abu-abu-gelap);
+        }
+        
+        .pricing-features {
+            list-style-type: none;
+            margin-bottom: 30px;
+        }
+        
+        .pricing-features li {
+            margin-bottom: 12px;
+            padding-left: 30px;
+            position: relative;
+        }
+        
+        .pricing-features li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--hijau-muda);
+            font-weight: bold;
+        }
+        
+        .pricing-card .btn {
+            width: 100%;
+            text-align: center;
+        }
+        
+        /* PROSEDUR & KEAMANAN */
+        .procedures-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .procedure-item {
+            background-color: var(--putih);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: 0 8px 25px var(--shadow);
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateX(-20px);
+        }
+        
+        .procedure-item.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .procedure-item:nth-child(even) {
+            transform: translateX(20px);
+        }
+        
+        .procedure-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .procedure-icon {
+            font-size: 2.5rem;
+            color: var(--hijau-muda);
+            margin-bottom: 20px;
+        }
+        
+        /* JADWAL */
+        .schedule-container {
+            max-width: 600px;
+            margin: 40px auto 0;
+            background-color: var(--putih);
+            border-radius: var(--border-radius);
+            padding: 40px;
+            box-shadow: 0 10px 30px var(--shadow);
+            text-align: center;
+        }
+        
+        .schedule-icon {
+            font-size: 3rem;
+            color: var(--emas);
+            margin-bottom: 20px;
+        }
+        
+        .hijri-date {
+            background-color: var(--hijau-tua);
+            color: var(--putih);
+            padding: 10px 20px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-top: 20px;
+            font-weight: 600;
+        }
+        
+        /* LOKASI */
+        .map-container {
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            margin-top: 40px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            height: 400px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: var(--transition-slow);
+        }
+        
+        .map-container.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        /* FOOTER */
+        footer {
+            background-color: var(--hijau-tua);
+            color: var(--putih);
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--putih);
+        }
+        
+        .footer-logo span {
+            color: var(--emas);
+        }
+        
+        .footer-contact h4, .footer-links h4 {
+            color: var(--emas);
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+        
+        .footer-contact p {
+            margin-bottom: 10px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .footer-links ul {
+            list-style-type: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: var(--emas);
+            padding-left: 5px;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+        
+        /* WHATSAPP FLOATING */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2rem;
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            text-decoration: none;
+            animation: pulse 2s infinite;
+            transition: var(--transition);
+        }
+        
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.6);
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+        
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 992px) {
+            h1 { font-size: 3rem; }
+            h2 { font-size: 2.2rem; }
+            .hero h1 { font-size: 3.2rem; }
+            .hero p { font-size: 1.2rem; }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links, .cta-header {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .mobile-nav {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: var(--hijau-tua);
+                padding: 20px;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+                transform: translateY(-100%);
+                opacity: 0;
+                transition: var(--transition);
+                z-index: 999;
+            }
+            
+            .mobile-nav.active {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            
+            .mobile-nav-links {
+                display: flex;
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .mobile-nav-links a {
+                color: var(--putih);
+                text-decoration: none;
+                font-size: 1.1rem;
+                padding: 10px 0;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+            
+            .mobile-nav-links a:last-child {
+                border-bottom: none;
+            }
+            
+            .mobile-cta {
+                display: flex;
+                flex-direction: column;
+                gap: 15px;
+                margin-top: 20px;
+            }
+            
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 2rem; }
+            .hero h1 { font-size: 2.5rem; }
+            .hero p { font-size: 1.1rem; }
+            section { padding: 60px 0; }
+            .schedule-container { padding: 30px 20px; }
+        }
+        
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 2.2rem; }
+            h1 { font-size: 2rem; }
+            h2 { font-size: 1.8rem; }
+            .btn { padding: 10px 20px; }
+            .whatsapp-float {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+        
+        /* ANIMASI SCROLL UMUM */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: var(--transition-slow);
+        }
+        
+        .fade-up.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .fade-left {
+            opacity: 0;
+            transform: translateX(-20px);
+            transition: var(--transition-slow);
+        }
+        
+        .fade-left.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .fade-right {
+            opacity: 0;
+            transform: translateX(20px);
+            transition: var(--transition-slow);
+        }
+        
+          .fade-right.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon">🩸</div>
+                <div class="logo-text">Bekam<span>Aswaja</span></div>
+            </div>
+            
+            <nav class="nav-links">
+                <a href="#home">Beranda</a>
+                <a href="#layanan">Pelayanan</a>
+                <a href="#harga">Paket & Harga</a>
+                <a href="#prosedur">Prosedur</a>
+                <a href="#jadwal">Jadwal</a>
+                <a href="#lokasi">Lokasi</a>
+            </nav>
+            
+            <div class="cta-header">
+                <a href="https://wa.me/6281350000681" class="btn btn-outline" target="_blank">
+                    <i class="fab fa-whatsapp"></i> Konsultasi
+                </a>
+                <a href="#harga" class="btn btn-primary">Daftar Sekarang</a>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Navigation -->
+        <div class="mobile-nav" id="mobileNav">
+            <div class="container">
+                <div class="mobile-nav-links">
+                    <a href="#home">Beranda</a>
+                    <a href="#layanan">Pelayanan</a>
+                    <a href="#harga">Paket & Harga</a>
+                    <a href="#prosedur">Prosedur</a>
+                    <a href="#jadwal">Jadwal</a>
+                    <a href="#lokasi">Lokasi</a>
+                </div>
+                <div class="mobile-cta">
+                    <a href="https://wa.me/6281234567890" class="btn btn-outline" target="_blank">
+                        <i class="fab fa-whatsapp"></i> Konsultasi
+                    </a>
+                    <a href="#harga" class="btn btn-primary">Daftar Sekarang</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Bekam أشواجا<br>Bersih • Aman • Profesional</h1>
+                <p>Terapi kesehatan tradisional berupa bekam yang dilakukan di kediaman kami <br>dengan pelayanan sederhana, nyaman, dan sesuai syariat.</p>
+                <a href="#harga" class="btn btn-primary">Lihat Paket & Harga</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- PELAYANAN -->
+    <section class="section-light" id="layanan">
+        <div class="container">
+            <h2>Pelayanan Kami</h2>
+            <div class="services-grid">
+                <div class="service-card fade-up">
+                    <div class="service-icon">
+                        <i class="fas fa-tint"></i>
+                    </div>
+                    <h3>Bekam Basah</h3>
+                    <p>Terapi bekam dengan proses pembuangan darah kotor sesuai kaidah medis dan sunnah.</p>
+                    <ul>
+                        <li>Proses higienis</li>
+                        <li>Darah kotor dibuang</li>
+                        <li>Peredaran darah lancar</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card fade-up">
+                    <div class="service-icon">
+                        <i class="fas fa-wind"></i>
+                    </div>
+                    <h3>Bekam Kering</h3>
+                    <p>Terapi bekam tanpa mengeluarkan darah, cocok untuk pemula atau yang takut dengan jarum.</p>
+                    <ul>
+                        <li>Tanpa sayatan</li>
+                        <li>Relaksasi otot</li>
+                        <li>Persiapan bekam basah</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card fade-up">
+                    <div class="service-icon">
+                        <i class="fas fa-wind"></i>
+                    </div>
+                    <h3>Bekam Luncur</h3>
+                    <p>Terapi bekam dengan teknik peluncuran cup di permukaan kulit untuk melancarkan peredaran darah dan merilekskan otot. Cocok untuk pegal, kelelahan, dan relaksasi tubuh.</p>
+                    <ul>
+                        <li>Menggunakan Minyak</li>
+                        <li>Relaksasi Otot</li>
+                        <li>Melancarkan Peredaran Darah</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card fade-up">
+                    <div class="service-icon">
+                        <i class="fas fa-hand-holding-medical"></i>
+                    </div>
+                    <h3>Pijat & Totok Punggung</h3>
+                    <p>Terapi pijat dan penekanan titik (totok) pada area punggung untuk membantu meredakan pegal, melancarkan peredaran darah, dan memberikan efek relaksasi. Cocok untuk tubuh lelah dan otot tegang.</p>
+                    <ul>
+                        <li>Meredakan Pegal & Tegang</li>
+                        <li>Relaksasi Punggung</li>
+                        <li>Melancarkan Peredaran Darah</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAKET & HARGA -->
+    <section id="harga">
+        <div class="container">
+            <h2>Paket & Harga</h2>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Bekam Ikhwan</h3>
+                        <div class="price">Rp150.000<span>/sesi</span></div>
+                        <p>Terapi bekam khusus untuk laki-laki, fokus pada titik dan kebutuhan tubuh pria, ditangani terapis ikhwan.</p>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>25 titik bekam pilihan</li>
+                        <li>Konsultasi Lengkap</li>
+                        <li>Alat steril Bersih & Berkualitas</li>
+                        <li>Durasi 90 menit</li>
+                    </ul>
+                    <a href="https://wa.me/6281350000681?text=Saya%20ingin%20booking%20Paket%20Ikhwan" class="btn btn-outline" target="_blank">Pilih Paket</a>
+                </div>
+                
+                <div class="pricing-card popular">
+                    <div class="pricing-badge">BEST SELLER</div>
+                    <div class="pricing-header">
+                        <h3>Bekam Akhwat</h3>
+                        <div class="price">Rp125.000<span>/sesi</span></div>
+                        <p>Terapi bekam khusus untuk perempuan, fokus pada titik dan kebutuhan tubuh wanita, ditangani terapis akhwat.</p>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>Kurang Lebih 25 Titik</li>
+                        <li>Konsultasi lengkap</li>
+                        <li>Prosedur higienis lengkap</li>
+                        <li>Durasi 90 menit</li>
+                        
+                        <li>Prosedur Higienis Lengkap</li>
+                    </ul>
+                    <a href="https://wa.me/6281234567890?text=Saya%20ingin%20booking%20Paket%20Akhwat" class="btn btn-primary" target="_blank">Pilih Paket</a>
+                </div>
+                
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Bekam Panggilan</h3>
+                        <div class="price">Rp120.000<span>/sesi</span></div>
+                        <p>Layanan bekam ke kediaman pelanggan dengan sistem panggilan, biaya disesuaikan dengan jarak dari kediaman terapis.</p>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>7-9 titik bekam</li>
+                        <li>Konsultasi mendalam</li>
+                        <li>Waktu kurang lebih 90 menit</li>
+                    <a href="https://wa.me/6281350000681?text=Saya%20ingin%20booking%20Paket%20Panggilan" class="btn btn-outline" target="_blank">Pilih Paket</a>
+                </div>
+            </div>
+            
+            <div class="text-center" style="margin-top: 40px;">
+                <p><strong>Catatan:</strong> Harga untuk 1 sesi terapi. Paket khusus untuk ikhwan dan akhwat tersedia dengan fasilitas terpisah.</p>
+            </div>
+        </div>
+    </section>
+      <!-- PROSEDUR & KEAMANAN -->
+    <section class="section-light" id="prosedur">
+        <div class="container">
+            <h2>Prosedur & Keamanan</h2>
+            <p class="text-center" style="max-width: 800px; margin: 0 auto 40px;">Kami menjamin keamanan dan kenyamanan Anda dengan standar kesehatan yang ketat</p>
+            
+            <div class="procedures-grid">
+                <div class="procedure-item fade-left">
+                    <div class="procedure-icon">
+                        <i class="fas fa-syringe"></i>
+                    </div>
+                    <h3>Alat Yang Higienis</h3>
+                    <p>Seluruh alat bekam (cup, pisau, dan lainnya) digunakan sesuai prosedur serta dibersihkan setelah pemakaian sehingga tetap higienis untuk digunakan kembali.</p>
+                </div>
+                
+                <div class="procedure-item fade-right">
+                    <div class="procedure-icon">
+                        <i class="fas fa-hand-sparkles"></i>
+                    </div>
+                    <h3>Sarung Tangan Medis</h3>
+                    <p>Terapis menggunakan sarung tangan untuk menjaga kebersihan dan keamanan selama proses terapi.</p>
+                </div>
+                
+                <div class="procedure-item fade-left">
+                    <div class="procedure-icon">
+                        <i class="fas fa-pump-medical"></i>
+                    </div>
+                    <h3>Kebersihan Area Terapi</h3>
+                    <p>Area terapi dibersihkan secara rutin sebelum dan sesudah setiap sesi sebagai bagian dari prosedur kebersihan untuk menjaga kenyamanan pelanggan..</p>
+                </div>
+                
+                <div class="procedure-item fade-right">
+                    <div class="procedure-icon">
+                        <i class="fas fa-clinic-medical"></i>
+                    </div>
+                    <h3>Ruang Bekam Yang Nyaman</h3>
+                    <p>Ruang terapi ditata dan dirawat secara berkala untuk menciptakan suasana yang nyaman dan menenangkan selama terapi berlangsung.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- JADWAL -->
+    <section id="jadwal">
+        <div class="container">
+            <h2>Jadwal Layanan</h2>
+            <div class="schedule-container fade-up">
+                <div class="schedule-icon">
+                    <i class="far fa-calendar-alt"></i>
+                </div>
+                <h3>Setiap Hari</h3>
+                <p><strong>09.00 - 21.00 WIB</strong></p>
+                <p>Booking minimal 2 jam sebelumnya untuk memastikan ketersediaan terapis.</p>
+                
+                <div class="hijri-date">
+                    Hari Sunnah: 17, 19, 21 (Bulan Hijriyah)
+                </div>
+                
+                <p style="margin-top: 20px; font-size: 0.9rem; color: var(--abu-abu-gelap);">
+                    * Disarankan bekam pada tanggal ganjil bulan Hijriyah sesuai sunnah
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- LOKASI -->
+    <section class="section-light" id="lokasi">
+        <div class="container">
+            <h2>Lokasi Praktik</h2>
+            <p class="text-center" style="max-width: 800px; margin: 0 auto;">Kediaman kami berada di lokasi yang mudah dijangkau dan nyaman</p>
+            
+            <div class="map-container" id="mapContainer">
+                <iframe 
+                    src="https://www.google.com/maps?q=RANJO+RAWON+JOMBANG+Balikpapan&output=embed" 
+                    allowfullscreen="" 
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+            
+            <div class="text-center" style="margin-top: 30px;">
+                <p><strong>Alamat:</strong> Jl. Malioboro, RT 37, Nomor 115, Kel. Gunung Bahagia, Kec. Balikpapan Selatan</p>
+                <p><strong>Parkir:</strong> Tersedia area parkir di depan kediaman kami</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <div class="footer-logo">Bekam<span>Aswaja</span></div>
+                    <p>Layanan bekam yang ditangani terapis berpengalaman dan amanah, dengan mengutamakan kebersihan, keamanan, serta kenyamanan pasien.</p>
+                </div>
+                
+                <div class="footer-contact">
+                    <h4>Kontak Kami</h4>
+                    <p><i class="fas fa-phone-alt"></i> 0813-5000-0681</p>
+                    <p><i class="fas fa-envelope"></i> -</p>
+                    <p><i class="fas fa-map-marker-alt"></i>Jl. Malioboro, RT 37, Nomor 115, Kel. Gunung Bahagia, Kec. Balikpapan Selatan</p>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Tautan Cepat</h4>
+                    <ul>
+                        <li><a href="#home">Beranda</a></li>
+                        <li><a href="#layanan">Pelayanan</a></li>
+                        <li><a href="#harga">Paket & Harga</a></li>
+                        <li><a href="#prosedur">Prosedur</a></li>
+                        <li><a href="#jadwal">Jadwal</a></li>
+                        <li><a href="#lokasi">Lokasi</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2026 Bekam Aswaja.Dibuat dengan ❤️ untuk seluruh ummat.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WHATSAPP FLOATING -->
+    <a href="https://wa.me/6281350000681?text=Halo,%20saya%20ingin%20konsultasi%20tentang%20bekam" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileNav = document.getElementById('mobileNav');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileNav.classList.toggle('active');
+            mobileMenuBtn.innerHTML = mobileNav.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.mobile-nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileNav.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+        
+        // Scroll Animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                }
+            });
+        }, observerOptions);
+        
+        // Observe elements for scroll animations
+        document.querySelectorAll('.fade-up, .fade-left, .fade-right, .procedure-item, .map-container').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // Animate service cards with delay
+        document.querySelectorAll('.service-card').forEach((card, index) => {
+            card.style.transitionDelay = `${index * 0.1}s`;
+            observer.observe(card);
+        });
+        
+        // Header background on scroll
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.backgroundColor = 'rgba(15, 61, 46, 0.98)';
+                header.style.backdropFilter = 'blur(10px)';
+            } else {
+                header.style.backgroundColor = 'rgba(15, 61, 46, 0.95)';
+                header.style.backdropFilter = 'blur(10px)';
+            }
+        });
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Map container animation on scroll
+        const mapContainer = document.getElementById('mapContainer');
+        window.addEventListener('scroll', () => {
+            const rect = mapContainer.getBoundingClientRect();
+            if (rect.top < window.innerHeight - 100) {
+                mapContainer.classList.add('show');
+            }
+        });
+        
+        // Initialize map animation
+        window.dispatchEvent(new Event('scroll'));
+    </script>
+</body>
+</html>
+            
